@@ -1,0 +1,75 @@
+{
+  "name": "digital-carbon-ai-agent",
+  "version": "1.0.0",
+  "description": "数字脱碳AI Agent - React + Electron跨平台客户端",
+  "author": "Digital Carbon",
+  "private": true,
+  "workspaces": [
+    "frontend-react",
+    "electron"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:react\" \"npm run dev:electron\" \"npm run start:backend\"",
+    "dev:react": "cd frontend-react && npm run dev",
+    "dev:electron": "electron electron/main.js",
+    "start:backend": "node -e \"const {spawn}=require('child_process');const fs=require('fs');const path=require('path');const backend=path.join(__dirname,'backend');const vpy=process.platform==='win32'?path.join(backend,'week2carbon','Scripts','python.exe'):path.join(backend,'week2carbon','bin','python');const py=fs.existsSync(vpy)?vpy:(process.platform==='win32'?'python':'python3');const child=spawn(py,[path.join(backend,'server.py')],{cwd:backend,stdio:'inherit',env:{...process.env}});child.on('exit',(code)=>process.exit(code??0));\"",
+    "build": "cd frontend-react && npm run build",
+    "build:backend": "node scripts/build-backend.js",
+    "clean:dist": "rimraf dist",
+    "build:electron": "npm run build:backend && npm run build && npm run clean:dist && electron-builder --publish never && rimraf \"dist/*.blockmap\" \"dist/latest-mac.yml\" \"dist/builder-debug.yml\" \"dist/mac-arm64\"",
+    "build:electron:nsis": "npm run build && npm run clean:dist && electron-builder --win nsis --publish never",
+    "build:electron:win": "npm run build:backend && npm run build && npm run clean:dist && electron-builder --win --publish never",
+    "build:electron:mac": "npm run build:backend && npm run build && npm run clean:dist && electron-builder --mac --publish never",
+    "pack": "npm run build:backend && npm run build && npm run build:electron",
+    "pack:mac": "npm run build:backend && npm run build && npm run clean:dist && npx electron-builder --mac --dir --publish never && node scripts/zip-mac-app.js",
+    "pack:nsis": "npm run build:backend && npm run build && npm run build:electron:nsis",
+    "install:all": "npm run install:root && npm run install:react && npm run install:electron",
+    "install:root": "npm install",
+    "install:react": "cd frontend-react && npm install",
+    "install:electron": "cd electron && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3",
+    "rimraf": "^5.0.5",
+    "wait-on": "^7.2.0"
+  },
+  "main": "electron/main.js",
+  "build": {
+    "appId": "com.digitalcarbon.agent",
+    "productName": "Digital Carbon",
+    "directories": {
+      "output": "dist"
+    },
+    "compression": "maximum",
+    "afterPack": "electron/afterPack.js",
+    "files": [
+      "electron/**/*",
+      "frontend-react/dist/**/*",
+      "backend/dist/server/**/*",
+      "!**/__pycache__/**",
+      "!**/*.pyc",
+      "!**/.DS_Store"
+    ],
+    "asarUnpack": [
+      "backend/dist/server/**/*"
+    ],
+    "win": {
+      "target": "portable",
+      "signAndEditExecutable": false
+    },
+    "mac": {
+      "target": "zip",
+      "category": "public.app-category.utilities"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "@types/react-router-dom": "^5.3.3",
+    "react-router-dom": "^7.12.0"
+  }
+}

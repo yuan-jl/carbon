@@ -1,0 +1,181 @@
+/* 桌面悬浮球样式 - 固定在右侧 */
+
+.floating-ball-container {
+  z-index: 9999;
+  /* 始终填满窗口，让窗口 resize 驱动布局 */
+  width: 100%;
+  height: 100%;
+  /* 透明区域不响应鼠标事件，实现点击穿透 */
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  /* 禁用所有过渡 */
+  transition: none !important;
+}
+
+/* 悬浮球主体 - 始终在右侧中央 */
+.floating-ball-main {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  z-index: 10;
+  /* 悬浮球本身响应鼠标事件 */
+  pointer-events: auto;
+  /* 固定位置：右侧中央 */
+  right: 0;
+  top: 50%;
+  left: auto;
+  transform: translateY(-50%);
+  /* 展开/收起过渡 */
+  transition: width 0.2s ease, height 0.2s ease;
+}
+
+/* 展开状态的悬浮球 */
+.floating-ball-main.expanded {
+  width: 110px;
+  height: 110px;
+}
+
+/* 展开时的浮动动画 */
+@keyframes floatSwim {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-5px) rotate(-5deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-3px) rotate(5deg); }
+}
+
+.floating-ball-main.expanded .floating-ball-blob {
+  animation: floatSwim 3s ease-in-out infinite;
+}
+
+.floating-ball-blob {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+  -webkit-user-drag: none;
+  transform-origin: center;
+  transition: transform 0.18s ease;
+}
+
+.floating-ball-blob img {
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* 缩小状态：hover 轻微放大 */
+.floating-ball-main:not(.expanded):hover .floating-ball-blob {
+  transform: scale(1.08);
+}
+
+/* 返回按钮模式：图标 + 「返回」文字 */
+.floating-ball-return {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floating-ball-return-label {
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-right: 8px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-family: 'PingFang SC', sans-serif;
+  font-weight: 500;
+  color: #4c4c4c;
+  white-space: nowrap;
+  pointer-events: none;
+  /* 默认隐藏：hover 悬浮球时再显示 */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%) translateX(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+}
+
+/* hover 返回 icon 时显示文字 */
+.floating-ball-main:hover .floating-ball-return-label {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* ===== 展开菜单样式 ===== */
+.floating-ball-menu {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.floating-ball-menu-item {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  /* 菜单按钮响应鼠标事件 */
+  pointer-events: auto;
+  /* Figma 设计：渐变背景 */
+  background: linear-gradient(180deg, rgba(221, 255, 219, 0.8) 0.56%, rgba(255, 255, 255, 0.8) 99.44%);
+  /* Figma 设计：白色光晕阴影 */
+  box-shadow: 0px 0px 40px 0px white;
+  padding: 14px;
+  transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+              opacity 0.2s ease,
+              box-shadow 0.2s ease;
+  /* 锚点在容器右侧中央（展开时悬浮球 110px，半径 55px） */
+  right: 55px;
+  top: 50%;
+  margin-right: -25px;
+  margin-top: -25px;
+}
+
+.floating-ball-menu-item:hover {
+  box-shadow: 0px 0px 50px 5px white;
+}
+
+.floating-ball-menu-item img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+/* 菜单 icon 旁文字：默认隐藏，hover 对应按钮时显示 */
+.floating-ball-menu-label {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+}
+
+.floating-ball-menu-item:hover .floating-ball-menu-label {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* 无权限提示动画 */
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateY(-50%) translateX(10px); }
+  15% { opacity: 1; transform: translateY(-50%) translateX(0); }
+  85% { opacity: 1; transform: translateY(-50%) translateX(0); }
+  100% { opacity: 0; transform: translateY(-50%) translateX(10px); }
+}

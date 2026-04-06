@@ -1,0 +1,356 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /**
+   * Figma 文本颜色 tokens（用于替换项目里不合法的 var(--labels/...) 写法）。
+   * 注意：CSS 自定义属性名不能包含 `/`、括号等字符；否则整条 color 会解析失败并回退默认色。
+   */
+  --Labels-Primary: rgba(0, 0, 0, 0.85);
+  --Labels-Secondary: rgba(60, 60, 67, 0.6);
+  --Labels-Tertiary: rgba(0, 0, 0, 0.25);
+  --Labels-White: #ffffff;
+
+  --labels-vibrant-use-plus-lighter-darker-primary: #4c4c4c;
+  --labels-vibrant-use-plus-lighter-darker-secondary: #808080;
+
+  /* 兼容别名（可按需逐步迁移） */
+  --labels-primary: var(--Labels-Primary);
+  --labels-secondary: var(--Labels-Secondary);
+  --labels-tertiary: var(--Labels-Tertiary);
+  --labels-white: var(--Labels-White);
+
+  /**
+   * 脱碳主卡片（A-E）主题色 tokens
+   * 目的：把“主卡片颜色”收敛到 CSS variables，一处改动全局生效，方便对齐 Figma 设计规范。
+   */
+  --decarbon-card-A-cardBg: #c2f6dd;
+  --decarbon-card-A-contentBg: #edfcf5;
+  --decarbon-card-A-titleColor: #065f33;
+  --decarbon-card-A-contributionBg: rgba(238, 255, 247, 0.2);
+  --decarbon-card-A-contributionBorder: rgba(161, 239, 200, 0.6);
+  --decarbon-card-A-buttonGradientFrom: #52f7a5;
+  --decarbon-card-A-buttonGradientTo: #4cebde;
+  --decarbon-card-A-buttonBorder: rgba(161, 239, 200, 0.6);
+
+  --decarbon-card-B-cardBg: #defab7;
+  --decarbon-card-B-contentBg: #f5fde9;
+  --decarbon-card-B-titleColor: #3a5f06;
+  --decarbon-card-B-contributionBg: rgba(254, 255, 238, 0.2);
+  --decarbon-card-B-contributionBorder: rgba(176, 246, 77, 0.6);
+  --decarbon-card-B-buttonGradientFrom: #aff152;
+  --decarbon-card-B-buttonGradientTo: #52f7a5;
+  --decarbon-card-B-buttonBorder: rgba(176, 246, 77, 0.6);
+
+  --decarbon-card-C-cardBg: #fff4c2;
+  --decarbon-card-C-contentBg: #fffcf2;
+  --decarbon-card-C-titleColor: #5f4806;
+  --decarbon-card-C-contributionBg: rgba(255, 252, 238, 0.2);
+  --decarbon-card-C-contributionBorder: rgba(246, 225, 117, 0.6);
+  --decarbon-card-C-buttonGradientFrom: #f7d83c;
+  --decarbon-card-C-buttonGradientTo: #ffb780;
+  --decarbon-card-C-buttonBorder: rgba(246, 225, 117, 0.6);
+
+  --decarbon-card-D-cardBg: #ffe7d5;
+  --decarbon-card-D-contentBg: #fff8f2;
+  --decarbon-card-D-titleColor: #5f2b06;
+  --decarbon-card-D-contributionBg: rgba(255, 245, 238, 0.2);
+  --decarbon-card-D-contributionBorder: rgba(255, 215, 187, 0.6);
+  --decarbon-card-D-buttonGradientFrom: #ffb780;
+  --decarbon-card-D-buttonGradientTo: #f7d83c;
+  --decarbon-card-D-buttonBorder: rgba(255, 214, 184, 0.6);
+
+  --decarbon-card-E-cardBg: #ffe4e4;
+  --decarbon-card-E-contentBg: #fff7f7;
+  --decarbon-card-E-titleColor: #5f0606;
+  --decarbon-card-E-contributionBg: rgba(255, 238, 238, 0.2);
+  --decarbon-card-E-contributionBorder: rgba(255, 198, 198, 0.6);
+  --decarbon-card-E-buttonGradientFrom: #ff838c;
+  --decarbon-card-E-buttonGradientTo: #ffb780;
+  --decarbon-card-E-buttonBorder: rgba(255, 198, 198, 0.6);
+}
+
+/**
+ * 字体说明（关键）：
+ * - TTC（.ttc）在 Chromium/Electron 里作为 webfont 经常“不生效/字重不生效”。
+ * - 解决方案：把 TTC 拆成按字重的独立字体文件（`public/fonts/web/*`），再按 weight 注册 @font-face。
+ * - 用户无需安装字体；字体随应用资源一起打包即可（注意字体授权/许可）。
+ */
+
+/* PingFang（简体） */
+@font-face {
+  font-family: 'PingFang SC';
+  src:
+    local('PingFang SC'),
+    local('PingFangSC-Light'),
+    url('/fonts/web/PingFangSC-300.woff2') format('woff2'),
+    url('/fonts/web/PingFangSC-300.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PingFang SC';
+  src:
+    local('PingFang SC'),
+    local('PingFangSC-Regular'),
+    url('/fonts/web/PingFangSC-400.woff2') format('woff2'),
+    url('/fonts/web/PingFangSC-400.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PingFang SC';
+  src:
+    local('PingFang SC'),
+    local('PingFangSC-Medium'),
+    url('/fonts/web/PingFangSC-500.woff2') format('woff2'),
+    url('/fonts/web/PingFangSC-500.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PingFang SC';
+  src:
+    local('PingFang SC'),
+    local('PingFangSC-Semibold'),
+    url('/fonts/web/PingFangSC-600.woff2') format('woff2'),
+    url('/fonts/web/PingFangSC-600.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+/* PingFang 没有 700 Bold：让 700 也指向 600，避免 font-bold 退回默认字体 */
+@font-face {
+  font-family: 'PingFang SC';
+  src:
+    local('PingFang SC'),
+    local('PingFangSC-Semibold'),
+    url('/fonts/web/PingFangSC-600.woff2') format('woff2'),
+    url('/fonts/web/PingFangSC-600.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: transparent !important;
+  background-color: transparent !important;
+  font-family: 'PingFang SC', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* 玻璃态效果 */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  border-radius: 18px;
+}
+
+/* 隐藏类 */
+.hidden {
+  display: none !important;
+}
+
+/* 文件预览项内路径区域的横向滚动条 - 保持可见 */
+.path-scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) rgba(0, 0, 0, 0.05);
+}
+.path-scroll-area::-webkit-scrollbar {
+  height: 6px;
+}
+.path-scroll-area::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 3px;
+}
+.path-scroll-area::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+.path-scroll-area::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+.path-scroll-area::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* 文件预览列表横向滚动条 - 多文件时可横向浏览 */
+.file-preview-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) rgba(0, 0, 0, 0.05);
+}
+.file-preview-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.file-preview-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 3px;
+}
+.file-preview-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+.file-preview-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+.file-preview-scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* 主卡片文件预览：滚动条默认隐藏，hover 进入预览框后才显示 */
+.file-preview-wrapper .file-preview-scroll {
+  scrollbar-color: transparent transparent;
+}
+.file-preview-wrapper .file-preview-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.file-preview-wrapper .file-preview-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.file-preview-wrapper .file-preview-scroll::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+.file-preview-wrapper:hover .file-preview-scroll {
+  scrollbar-color: rgba(0, 0, 0, 0.2) rgba(0, 0, 0, 0.05);
+}
+.file-preview-wrapper:hover .file-preview-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.file-preview-wrapper:hover .file-preview-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+.file-preview-wrapper:hover .file-preview-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* 垂直滚动条 - 与横条同风格，Electron/浏览器一致 */
+.custom-scrollbar-y {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) rgba(0, 0, 0, 0.05);
+}
+.custom-scrollbar-y::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar-y::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 3px;
+}
+.custom-scrollbar-y::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+.custom-scrollbar-y::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+.custom-scrollbar-y::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* 横向滚动条 - 通用类，与 path-scroll-area / file-preview-scroll 同风格 */
+.custom-scrollbar-x {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) rgba(0, 0, 0, 0.05);
+}
+.custom-scrollbar-x::-webkit-scrollbar {
+  height: 6px;
+}
+.custom-scrollbar-x::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 3px;
+}
+.custom-scrollbar-x::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+.custom-scrollbar-x::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+.custom-scrollbar-x::-webkit-scrollbar-corner {
+  background: transparent;
+}/* 下拉框 - 统一样式，Electron 与 React 一致 */
+.custom-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234c4c4c' d='M2.5 4.5L6 8l3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+/* 文件详情页：文件内容板块滚动条（双向，8px，可同时横纵滚动） */
+.file-details-content-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.25) rgba(0, 0, 0, 0.06);
+}
+.file-details-content-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.file-details-content-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 4px;
+}
+.file-details-content-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+}
+.file-details-content-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.35);
+}
+.file-details-content-scroll::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.custom-select:focus {
+  outline: none;
+}
+
+/* Electron frameless window drag regions */
+.app-window-drag-region {
+  -webkit-app-region: drag;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  z-index: 20;
+}
+
+.app-window-drag-region--tall {
+  height: 22px;
+}
+
+.app-window-drag-handle {
+  -webkit-app-region: drag;
+  cursor: move;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.app-window-no-drag {
+  -webkit-app-region: no-drag;
+}

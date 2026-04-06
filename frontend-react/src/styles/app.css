@@ -1,0 +1,92 @@
+/* 根布局铺满视口，供有边框/无边框窗口共用 */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+/* 默认透明背景，适用于无边框窗口 */
+body {
+  background-color: transparent;
+}
+/* 有边框窗口时通过内联样式设置背景色 */
+#app-container {
+  min-height: 100vh;
+  height: 100%;
+  width: 100%;
+  overflow: auto;
+}
+
+/* hover 才显示滚动条（用于相似文件详情页“文件名称~文件路径”区块） */
+.scrollbar-hover-y {
+  overflow-y: auto;
+  scrollbar-width: none; /* Firefox */
+}
+.scrollbar-hover-y:hover {
+  scrollbar-width: thin;
+}
+.scrollbar-hover-y::-webkit-scrollbar {
+  width: 0px;
+}
+.scrollbar-hover-y:hover::-webkit-scrollbar {
+  width: 6px;
+}
+.scrollbar-hover-y::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+}
+.scrollbar-hover-y::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* hover 才显示横向滚动条（高度 6px） */
+.scrollbar-hover-x {
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+}
+.scrollbar-hover-x:hover {
+  scrollbar-width: thin;
+}
+.scrollbar-hover-x::-webkit-scrollbar {
+  height: 0px;
+}
+.scrollbar-hover-x:hover::-webkit-scrollbar {
+  height: 6px;
+}
+.scrollbar-hover-x::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+}
+.scrollbar-hover-x::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 社群页：左右上下可滚动，6px 宽，hover 才显示滚动条 */
+.scrollbar-community {
+  overflow: auto;
+  scrollbar-width: none;
+}
+.scrollbar-community:hover {
+  scrollbar-width: thin;
+}
+.scrollbar-community::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+.scrollbar-community:hover::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-community::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+}
+.scrollbar-community::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.28);
+}
+.scrollbar-community::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-community::-webkit-scrollbar-corner {
+  background: transparent;
+}

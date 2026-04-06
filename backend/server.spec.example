@@ -1,0 +1,97 @@
+# -*- mode: python ; coding: utf-8 -*-
+# PyInstaller 配置文件示例
+# 使用方法：
+# 1. 复制此文件为 server.spec
+# 2. 根据实际情况调整配置
+# 3. 运行: pyinstaller server.spec
+
+block_cipher = None
+
+a = Analysis(
+    ['server.py'],  # 主入口文件
+    pathex=[],
+    binaries=[],
+    datas=[
+        # 包含配置文件（如果存在）
+        # ('config.json', '.'),  # 取消注释以包含配置文件
+        
+        # 包含核心模块目录
+        ('core', 'core'),
+        ('api', 'api'),
+        
+        # 包含数据目录（如果存在）
+        # ('data', 'data'),  # 取消注释以包含数据文件
+    ],
+    hiddenimports=[
+        # Flask 相关
+        'flask',
+        'flask_cors',
+        'werkzeug',
+        
+        # 文件操作
+        'send2trash',
+        
+        # AI 模型
+        'openai',
+        'dashscope',
+        
+        # 文档处理
+        'docx',  # python-docx
+        'PyPDF2',
+        'pypdfium2',
+        
+        # 图像处理
+        'PIL',
+        'PIL.Image',
+        'PIL.ImageTk',
+        'numpy',
+        
+        # 其他
+        'tqdm',
+        'altgraph',
+        'packaging',
+        
+        # 如果还有其他动态导入的模块，在这里添加
+    ],
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=[
+        # 排除不需要的模块以减小体积
+        'matplotlib',
+        'pandas',
+        'scipy',
+        'jupyter',
+        'notebook',
+        'ipython',
+    ],
+    win_no_prefer_redirects=False,
+    win_private_assemblies=False,
+    cipher=block_cipher,
+    noarchive=False,
+)
+
+pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
+
+exe = EXE(
+    pyz,
+    a.scripts,
+    a.binaries,
+    a.zipfiles,
+    a.datas,
+    [],
+    name='server',  # 可执行文件名
+    debug=False,    # 设为 True 可以看到更多调试信息
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=True,       # 使用 UPX 压缩（可能被某些杀毒软件误报）
+    upx_exclude=[],
+    runtime_tmpdir=None,
+    console=True,   # 设为 True 显示控制台窗口（便于调试）
+                   # 设为 False 隐藏控制台窗口（生产环境）
+    disable_windowed_traceback=False,
+    argv_emulation=False,
+    target_arch=None,
+    codesign_identity=None,
+    entitlements_file=None,
+)

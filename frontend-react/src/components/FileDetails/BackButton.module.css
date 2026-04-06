@@ -1,0 +1,22 @@
+.backButton {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+.backButton:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.backButton svg,
+.backButton .backIcon {
+    width: 20px;
+    height: 19px;
+    color: rgba(0, 0, 0, 0.85);
+}

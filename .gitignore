@@ -1,0 +1,50 @@
+node_modules
+.DS_Store
+.roo/
+.trae/
+.cursor/
+dist/
+backend/dist/
+backend/build/
+frontend-react/dist/
+frontend-react/build/
+
+# Python cache / logs
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.baiduyun.uploading.cfg
+
+# Build archives / bulky artifacts (keep local, don't commit)
+*.zip
+"dist 2.zip"
+
+# Local caches / packager scratch
+.cache/
+backend/.pyinstaller/
+.pyinstaller/
+
+# Local secrets / runtime outputs
+config.json
+backend/config.json
+data/
+backend/data/exports*/
+
+# Local virtual environments (should not be committed)
+week2carbon/
+backend/week2carbon/
+venv/
+env/
+.venv/
+
+# Electron-related node_modules (should be rebuilt)
+electron/node_modules/
+
+# Local tooling scratchpad
+tools/
+
+# macOS/Windows system files
+Thumbs.db
+Desktop.ini
+._*

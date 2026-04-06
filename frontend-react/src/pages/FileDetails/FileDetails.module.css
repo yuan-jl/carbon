@@ -1,0 +1,293 @@
+.container {
+    background-color: #fff7f7;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    width: 100%;
+    height: 100%;
+}
+
+.page {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.panel {
+    max-height: calc(100vh - 32px);
+    min-height: 0;
+    box-sizing: border-box;
+}
+
+.header {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.title {
+    font-family: 'PingFang SC', sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1;
+    color: black;
+}
+
+.content {
+    display: flex;
+    gap: 16px;
+    flex: 1;
+    min-height: 0;
+}
+
+.leftColumn {
+    display: flex;
+    flex-direction: column;
+}
+
+.rightColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+    min-width: 0;
+}
+
+.previewSection {
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 30px;
+    width: 400px;
+    height: 100%;
+}
+
+.carbonImpact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.impactLevel {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    font-family: 'PingFang SC', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1;
+    color: #5f0606;
+}
+
+.fileType {
+    font-family: 'PingFang SC', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1;
+    color: rgba(0, 0, 0, 0.85);
+}
+
+.filePreview {
+    height: 280px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.fileInfoContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    height: 163px;
+}
+
+.fileName {
+    font-family: 'PingFang SC', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1;
+    color: rgba(0, 0, 0, 0.85);
+    width: 274px;
+}
+
+.fileDetailsInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: 'PingFang SC', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1;
+    flex: 1;
+}
+
+.deleteReason {
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    height: 159px;
+    padding: 20px 0 20px 30px;
+}
+
+.reasonHeader {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.reasonHeader h2 {
+    font-family: 'PingFang SC', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1;
+    color: black;
+}
+
+.reasonContent {
+    height: 80px;
+    overflow-y: auto;
+}
+
+.reasonContent p {
+    font-family: 'PingFang SC', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1;
+    color: #4c4c4c;
+    text-align: justify;
+    width: 550px;
+}
+
+.duplicateFiles {
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 342px;
+    padding: 20px 0 14px;
+    width: 580px;
+}
+
+.sectionHeader {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+}
+
+.headerLeft {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.headerLeft h2 {
+    font-family: 'PingFang SC', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1;
+    color: rgba(0, 0, 0, 0.85);
+}
+
+.headerRight {
+    display: flex;
+    gap: 14px;
+    font-family: 'PingFang SC', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1;
+    color: #4c4c4c;
+}
+
+.fileList {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 26px;
+}
+
+.fileItem {
+    padding: 6px;
+    border-radius: 4px;
+}
+
+.fileItem.selected {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.fileSelector {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.fileSelector input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+}
+
+.fileInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-family: 'PingFang SC', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.infoRow {
+    display: flex;
+    gap: 6px;
+}
+
+.label {
+    color: #808080;
+}
+
+.actionButtons {
+    display: flex;
+    justify-content: space-between;
+    width: 580px;
+}
+
+.cleanButton {
+    background: linear-gradient(to right, #ff838c, #ffb780);
+    border: 1px solid rgba(255, 198, 198, 0.6);
+    border-radius: 150px;
+    color: white;
+    font-family: 'PingFang SC', sans-serif;
+    font-weight: 600;
+    font-size: 15.28px;
+    height: 38px;
+    padding: 10px 12px;
+    width: 340px;
+}
+
+.ignoreButton {
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 198, 198, 0.6);
+    border-radius: 150px;
+    color: #808080;
+    font-family: 'PingFang SC', sans-serif;
+    font-weight: 500;
+    font-size: 15.28px;
+    height: 38px;
+    padding: 10px 12px;
+    width: 220px;
+}

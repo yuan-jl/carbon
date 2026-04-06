@@ -1,0 +1,76 @@
+/* 个人脱碳成果页面样式 */
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 16px;
+}
+
+.title {
+    font-family: 'PingFang SC', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: #000;
+}
+
+.statsContainer {
+    display: flex;
+    gap: 20px;
+}
+
+.statCard {
+    flex: 1;
+    background-color: rgba(255, 255, 255, 0.5);
+    padding: 20px;
+    border-radius: 16px;
+}
+
+.statValue {
+    font-family: 'PingFang SC', sans-serif;
+    font-weight: 400;
+    font-size: 32px;
+    color: #4c4c4c;
+}
+
+.statLabel {
+    font-family: 'PingFang SC', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    color: #808080;
+}
+
+.chartContainer {
+    background-color: rgba(255, 255, 255, 0.5);
+    padding: 20px;
+    border-radius: 16px;
+}
+
+.progressContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.progressCircle {
+    width: 160px;
+    height: 160px;
+    position: relative;
+}
+
+.progressText {
+    font-family: 'PingFang SC', sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    color: #808080;
+    text-align: center;
+}
+
+.progressPercent {
+    font-family: 'PingFang SC', sans-serif;
+    font-weight: 400;
+    font-size: 30px;
+    color: #4c4c4c;
+    text-align: center;
+}

@@ -1,0 +1,39 @@
+{
+  "daily_stats": {
+    "2026-01-27": {
+      "file_count": 20,
+      "total_size_mb": 401.5,
+      "carbon_saved": 590.205
+    },
+    "2026-01-28": {
+      "file_count": 3,
+      "total_size_mb": 1.992755,
+      "carbon_saved": 2.8297121
+    },
+    "2026-01-30": {
+      "file_count": 2,
+      "total_size_mb": 3.058658,
+      "carbon_saved": 4.34329436
+    },
+    "2026-01-31": {
+      "file_count": 6,
+      "total_size_mb": 6.109148,
+      "carbon_saved": 8.67499016
+    },
+    "2026-02-01": {
+      "file_count": 54,
+      "total_size_mb": 33.98928599999999,
+      "carbon_saved": 48.264786120000004
+    },
+    "2026-02-02": {
+      "file_count": 24,
+      "total_size_mb": 246.27492700000002,
+      "carbon_saved": 349.71039634
+    }
+  },
+  "total_stats": {
+    "file_count": 109,
+    "total_size_mb": 692.9247740000001,
+    "carbon_saved": 1004.0281790800002
+  }
+}
